@@ -15,7 +15,9 @@ class CliRunner {
 
   final Logger logger;
 
-  static const version = '0.1.0';
+  /// Kept in sync with `pubspec.yaml` by a test — see
+  /// `test/cli_runner_test.dart`.
+  static const version = '0.1.3';
 
   Future<int> run(List<String> arguments) async {
     final parser = _buildParser();

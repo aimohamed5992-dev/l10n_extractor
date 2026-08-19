@@ -1,3 +1,9 @@
+## 0.1.3
+
+- Fix `--version` and the help header reporting a stale release number. The
+  constant is now guarded by a test that compares it with `pubspec.yaml`, so it
+  cannot drift again.
+
 ## 0.1.2
 
 - `--report` now works together with `--dry-run`. The report describes what a
