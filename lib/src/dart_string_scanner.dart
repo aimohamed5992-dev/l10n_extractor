@@ -225,15 +225,16 @@ class _StringVisitor extends RecursiveAstVisitor<void> {
       return true;
     }
 
-    // Named arguments such as `key:` or `fontFamily:`.
-    if (parent is NamedExpression) {
-      if (scanner.ignoreNamedArguments.contains(parent.name.label.name)) {
-        return true;
-      }
+    // Named arguments such as `key:` or `fontFamily:`. The AST class for them
+    // was renamed (NamedExpression -> NamedArgument) between analyzer major
+    // versions, so the label is read from the source text instead of the type.
+    final label = _namedArgumentLabel(parent);
+    if (label != null && scanner.ignoreNamedArguments.contains(label)) {
+      return true;
     }
 
     // Arguments of a call that never takes user-facing text.
-    final argumentList = parent is NamedExpression ? parent.parent : parent;
+    final argumentList = label != null ? parent.parent : parent;
     if (argumentList is ArgumentList) {
       final callName = _callName(argumentList.parent);
       if (callName != null && scanner.ignoreFunctions.contains(callName)) {
@@ -249,10 +250,23 @@ class _StringVisitor extends RecursiveAstVisitor<void> {
     return false;
   }
 
+  /// Returns `foo` when [node] wraps a `foo: value` argument, else `null`.
+  String? _namedArgumentLabel(AstNode node) {
+    if (node is ArgumentList || node.parent is! ArgumentList) return null;
+    return _label.firstMatch(node.toSource())?.group(1);
+  }
+
+  static final _label = RegExp(r'^([a-zA-Z_$][a-zA-Z0-9_$]*)\s*:');
+
   String? _callName(AstNode? node) {
     if (node is MethodInvocation) return node.methodName.name;
     if (node is InstanceCreationExpression) {
-      return node.constructorName.type.name2.lexeme;
+      // NamedType.name2 became `name` in analyzer 8; reading the source text
+      // keeps this working across every supported analyzer version.
+      final source = node.constructorName.type.toSource();
+      final generics = source.indexOf('<');
+      final name = generics == -1 ? source : source.substring(0, generics);
+      return name.split('.').last;
     }
     if (node is Annotation) return node.name.name;
     return null;

@@ -1,3 +1,11 @@
+## 0.1.1
+
+- Widen the `analyzer` constraint to `>=7.0.0 <15.0.0`. The scanner no longer
+  touches AST members that were renamed between analyzer majors
+  (`NamedType.name2` -> `name`, `NamedExpression` -> `NamedArgument`), so the
+  package now resolves on new and old SDKs alike. Verified against analyzer
+  7.7.1, 8.1.1 and 14.1.0.
+
 ## 0.1.0
 
 - First release.
