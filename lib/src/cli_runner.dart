@@ -265,7 +265,7 @@ class CliRunner {
       logger.info('  ${logger.dim('keys class -> $keysClass')}');
     }
     final report = config.reportPath;
-    if (report != null && report.isNotEmpty && !config.dryRun) {
+    if (report != null && report.isNotEmpty) {
       logger.info('  ${logger.dim('report      -> $report')}');
     }
 

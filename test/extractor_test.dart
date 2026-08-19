@@ -37,6 +37,7 @@ void main() {
     bool dryRun = false,
     OutputFormat format = OutputFormat.json,
     String? keysClassPath,
+    String? reportPath,
   }) {
     return ExtractorConfig(
       projectRoot: project.path,
@@ -49,6 +50,7 @@ void main() {
       prune: prune,
       dryRun: dryRun,
       keysClassPath: keysClassPath,
+      reportPath: reportPath,
     );
   }
 
@@ -133,6 +135,32 @@ void main() {
 
     expect(result.keyed, isNotEmpty);
     expect(Directory(p.join(project.path, 'assets')).existsSync(), isFalse);
+  });
+
+  test('a dry run still writes the report, and nothing else', () {
+    Extractor(config(
+      dryRun: true,
+      reportPath: 'l10n_report.json',
+      keysClassPath: 'lib/generated/locale_keys.g.dart',
+    )).run();
+
+    final report = jsonDecode(
+            File(p.join(project.path, 'l10n_report.json')).readAsStringSync())
+        as Map<String, dynamic>;
+    final keys = (report['keys'] as List).cast<Map<String, dynamic>>();
+
+    expect(
+        keys.map((k) => k['key']), containsAll(['sign_in', 'forgot_password']));
+    expect(
+      keys.firstWhere((k) => k['key'] == 'sign_in')['occurrences'],
+      hasLength(2),
+    );
+    expect(Directory(p.join(project.path, 'assets')).existsSync(), isFalse);
+    expect(
+      File(p.join(project.path, 'lib/generated/locale_keys.g.dart'))
+          .existsSync(),
+      isFalse,
+    );
   });
 
   test('arb output carries the locale header and placeholder metadata', () {

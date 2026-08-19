@@ -82,10 +82,14 @@ class Extractor {
       if (keysClassPath != null && keysClassPath.isNotEmpty) {
         KeysClassWriter().write(config.resolve(keysClassPath), keyed);
       }
-      final reportPath = config.reportPath;
-      if (reportPath != null && reportPath.isNotEmpty) {
-        _writeReport(config.resolve(reportPath), keyed);
-      }
+    }
+
+    // The report describes what a run would do, so it is written on a dry run
+    // too — that is the only way to inspect the result without touching the
+    // project.
+    final reportPath = config.reportPath;
+    if (reportPath != null && reportPath.isNotEmpty) {
+      _writeReport(config.resolve(reportPath), keyed);
     }
 
     return ExtractionResult(

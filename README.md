@@ -87,7 +87,8 @@ dart run l10n_extractor extract -l en,ar,fr --source en -y
 # ARB files for flutter_localizations / intl codegen.
 dart run l10n_extractor extract -l en,ar -f arb -o lib/l10n
 
-# See what would change without writing anything.
+# See what would change without writing anything. The report is still written,
+# so you can review every key before the first real run.
 dart run l10n_extractor extract --dry-run --report l10n_report.json
 
 # Save the answers to a config file, then just run `extract` from then on.
@@ -122,7 +123,7 @@ printf 'en, ar, fr\n\n\nen\ny\n' | dart run l10n_extractor extract --interactive
 | `--keys-class` | Path of a generated Dart class of key constants. |
 | `--prune` | Drop keys that no longer exist anywhere in the code. |
 | `-n, --dry-run` | Report what would change, write nothing. |
-| `--report` | Write a JSON report with every key and the file:line it came from. |
+| `--report` | Write a JSON report with every key and the file:line it came from. Works with `--dry-run`. |
 | `-y, --yes` | Never prompt; fail instead of asking. |
 | `--interactive` | Ask the questions even when stdin is not a terminal, so answers can be piped in. |
 

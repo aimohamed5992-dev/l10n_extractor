@@ -1,3 +1,10 @@
+## 0.1.2
+
+- `--report` now works together with `--dry-run`. The report describes what a
+  run *would* do, so writing it was the one thing a dry run should still do —
+  previously it was skipped, which left no way to inspect the result without
+  writing locale files into the project.
+
 ## 0.1.1
 
 - Widen the `analyzer` constraint to `>=7.0.0 <15.0.0`. The scanner no longer
