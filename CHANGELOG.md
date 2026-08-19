@@ -1,3 +1,9 @@
+## 0.1.4
+
+- Fix `group_by_file` in `l10n_extractor.yaml` being ignored. The CLI flag
+  defaulted to `false` rather than "unset", so it always overrode the config
+  file. Found while running the tool against a real project.
+
 ## 0.1.3
 
 - Fix `--version` and the help header reporting a stale release number. The

@@ -17,7 +17,7 @@ class CliRunner {
 
   /// Kept in sync with `pubspec.yaml` by a test — see
   /// `test/cli_runner_test.dart`.
-  static const version = '0.1.3';
+  static const version = '0.1.4';
 
   Future<int> run(List<String> arguments) async {
     final parser = _buildParser();
@@ -340,8 +340,10 @@ class CliRunner {
       ..addMultiOption('exclude', help: 'Extra path fragments to skip.')
       ..addOption('key-style',
           allowed: ['snake', 'camel'], help: 'Casing of generated keys.')
+      // defaultsTo: null so an absent flag falls through to the config file
+      // instead of overriding it with `false`.
       ..addFlag('group-by-file',
-          negatable: false,
+          defaultsTo: null,
           help: 'Nest keys under their file, e.g. login_page.sign_in.')
       ..addFlag('interpolations',
           defaultsTo: null,
