@@ -1,0 +1,22 @@
+{
+  "ahmed": "Ahmed",
+  "ar": "ar",
+  "current": "Current: {arg}",
+  "dark_mode": "Dark mode",
+  "deleting_your_account_is_permanent_this": "Deleting your account is permanent. This cannot be undone.",
+  "email_address": "Email address",
+  "forgot_password": "Forgot password?",
+  "hello_you_have_3_new_messages": "Hello {userName}, you have 3 new messages",
+  "language": "Language",
+  "log_out": "Log out",
+  "manage_push_alerts": "Manage push alerts",
+  "my_shop": "My Shop",
+  "notifications": "Notifications",
+  "password": "Password",
+  "settings": "Settings",
+  "sign_in": "Sign in",
+  "sign_in_to_your_account": "Sign in to your account",
+  "text_dff2b9": "حساب جديد",
+  "version_1_0_0": "version 1.0.0",
+  "welcome_back": "Welcome back!"
+}

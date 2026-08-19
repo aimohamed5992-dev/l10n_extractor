@@ -1,0 +1,52 @@
+# Configuration for the l10n_extractor CLI.
+# Run `dart run l10n_extractor extract` to regenerate the translation files.
+
+# Folders (or single files) that get scanned for hardcoded strings.
+include:
+  - lib
+
+# Any file whose path contains one of these fragments is skipped.
+exclude:
+  - .dart_tool/
+  - build/
+  - .git/
+  - .g.dart
+  - .freezed.dart
+  - .gr.dart
+  - .gen.dart
+  - .mocks.dart
+  - .pb.dart
+  - generated/
+  - l10n_extractor.dart
+
+# Locale files to generate.
+locales:
+  - en
+  - ar
+  - fr
+
+# Locale that keeps the original text as its value. Leave empty to write every
+# locale with an empty string "".
+source_locale: en
+
+# json | arb
+format: json
+output_dir: assets/translations
+
+# snake | camel
+key_style: snake
+# Nest keys under the file they came from, e.g. login_page.sign_in
+group_by_file: false
+# Turn 'Hello $name' into "Hello {name}" instead of skipping it.
+include_interpolations: true
+# Generate a Dart class of key constants. Comment out to disable.
+keys_class: lib/generated/locale_keys.g.dart
+
+# Heuristics.
+min_length: 2
+max_key_words: 6
+ignore_map_keys: true
+
+# Extra regular expressions; a string matching any of them is never extracted.
+ignore_patterns:
+  - '^[A-Z0-9_]+$'

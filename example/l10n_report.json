@@ -1,0 +1,152 @@
+{
+  "generatedAt": "2026-08-19T16:12:51.086045",
+  "keys": [
+    {
+      "key": "ahmed",
+      "value": "Ahmed",
+      "occurrences": [
+        "lib/pages/login_page.dart:10:22"
+      ]
+    },
+    {
+      "key": "ar",
+      "value": "ar",
+      "occurrences": [
+        "lib/pages/settings_page.dart:8:49"
+      ]
+    },
+    {
+      "key": "current",
+      "value": "Current: {arg}",
+      "placeholders": [
+        "arg"
+      ],
+      "occurrences": [
+        "lib/pages/settings_page.dart:17:28"
+      ]
+    },
+    {
+      "key": "dark_mode",
+      "value": "Dark mode",
+      "occurrences": [
+        "lib/pages/settings_page.dart:14:38"
+      ]
+    },
+    {
+      "key": "deleting_your_account_is_permanent_this",
+      "value": "Deleting your account is permanent. This cannot be undone.",
+      "occurrences": [
+        "lib/pages/settings_page.dart:22:16"
+      ]
+    },
+    {
+      "key": "email_address",
+      "value": "Email address",
+      "occurrences": [
+        "lib/pages/login_page.dart:21:26"
+      ]
+    },
+    {
+      "key": "forgot_password",
+      "value": "Forgot password?",
+      "occurrences": [
+        "lib/pages/login_page.dart:37:31"
+      ]
+    },
+    {
+      "key": "hello_you_have_3_new_messages",
+      "value": "Hello {userName}, you have 3 new messages",
+      "placeholders": [
+        "userName"
+      ],
+      "occurrences": [
+        "lib/pages/login_page.dart:18:16"
+      ]
+    },
+    {
+      "key": "language",
+      "value": "Language",
+      "occurrences": [
+        "lib/pages/settings_page.dart:16:31"
+      ]
+    },
+    {
+      "key": "log_out",
+      "value": "Log out",
+      "occurrences": [
+        "lib/pages/settings_page.dart:19:38"
+      ]
+    },
+    {
+      "key": "manage_push_alerts",
+      "value": "Manage push alerts",
+      "occurrences": [
+        "lib/pages/settings_page.dart:13:71"
+      ]
+    },
+    {
+      "key": "my_shop",
+      "value": "My Shop",
+      "occurrences": [
+        "lib/main.dart:13:14"
+      ]
+    },
+    {
+      "key": "notifications",
+      "value": "Notifications",
+      "occurrences": [
+        "lib/pages/settings_page.dart:13:38"
+      ]
+    },
+    {
+      "key": "password",
+      "value": "Password",
+      "occurrences": [
+        "lib/pages/login_page.dart:26:58"
+      ]
+    },
+    {
+      "key": "settings",
+      "value": "Settings",
+      "occurrences": [
+        "lib/pages/settings_page.dart:10:40"
+      ]
+    },
+    {
+      "key": "sign_in",
+      "value": "Sign in",
+      "occurrences": [
+        "lib/pages/login_page.dart:33:31"
+      ]
+    },
+    {
+      "key": "sign_in_to_your_account",
+      "value": "Sign in to your account",
+      "occurrences": [
+        "lib/pages/login_page.dart:12:40"
+      ]
+    },
+    {
+      "key": "text_dff2b9",
+      "value": "حساب جديد",
+      "occurrences": [
+        "lib/pages/settings_page.dart:21:22"
+      ]
+    },
+    {
+      "key": "version_1_0_0",
+      "value": "version 1.0.0",
+      "occurrences": [
+        "lib/pages/settings_page.dart:20:16"
+      ]
+    },
+    {
+      "key": "welcome_back",
+      "value": "Welcome back!",
+      "occurrences": [
+        "lib/pages/login_page.dart:17:22",
+        "lib/pages/login_page.dart:39:22"
+      ]
+    }
+  ]
+}

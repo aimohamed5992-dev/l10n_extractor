@@ -1,0 +1,28 @@
+name: l10n_extractor
+description: A CLI that scans your Dart/Flutter sources, extracts hardcoded strings and turns them into translation keys with ready-to-fill locale files.
+version: 0.1.0
+repository: https://github.com/aimohamed5992-dev/l10n_extractor
+issue_tracker: https://github.com/aimohamed5992-dev/l10n_extractor/issues
+
+topics:
+  - i18n
+  - l10n
+  - localization
+  - cli
+  - codegen
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  analyzer: ^7.0.0
+  args: ^2.5.0
+  path: ^1.9.0
+  yaml: ^3.1.2
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0
+
+executables:
+  l10n_extractor:
